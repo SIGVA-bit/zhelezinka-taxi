@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Железинка Такси</title>
+<style>
+body{margin:0;background:#f4f4f4;font-family:Arial;color:#202124}
+.app{max-width:480px;margin:auto;background:white;min-height:100vh;padding:22px;box-sizing:border-box}
+h1{text-align:center;background:#ffc107;padding:18px;border-radius:16px}
+input,select,button{width:100%;padding:15px;margin:7px 0;box-sizing:border-box;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{background:#ffc107;border:0;font-weight:bold}
+.info{background:#fff8d6;padding:14px;border-radius:10px;margin:12px 0}
+.small{text-align:center;color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>🚕 Железинка Такси</h1>
+
+<select id="lang" onchange="changeLang()">
+<option value="ru">Русский</option>
+<option value="kz">Қазақша</option>
+</select>
+
+<input id="name" placeholder="Имя пассажира">
+<input id="from" placeholder="Откуда забрать">
+<input id="to" placeholder="Куда ехать">
+<input id="time" type="datetime-local">
+
+<select id="payment">
+<option>Наличные</option>
+<option>Kaspi</option>
+<option>Halyk</option>
+</select>
+
+<div class="info">
+Днём: <b>500 ₸</b><br>
+Ночью с 22:00 до 06:00: <b>800 ₸</b><br>
+За пределы Железинки: уточняется диспетчером
+</div>
+
+<button onclick="order()">ЗАКАЗАТЬ ТАКСИ</button>
+<p class="small">WhatsApp: +7 708 495 93 52</p>
+</div>
+
+<script>
+function order(){
+let name=document.getElementById('name').value;
+let from=document.getElementById('from').value;
+let to=document.getElementById('to').value;
+let time=document.getElementById('time').value;
+let pay=document.getElementById('payment').value;
+if(!name||!from||!to){alert('Заполните имя, адрес подачи и место назначения');return}
+let hour=time?new Date(time).getHours():new Date().getHours();
+let price=(hour>=22||hour<6)?800:500;
+let text=`Здравствуйте! Хочу заказать «Железинка Такси».
+Имя: ${name}
+Откуда: ${from}
+Куда: ${to}
+Время: ${time||'Сейчас'}
+Стоимость: ${price} ₸
+Оплата: ${pay}`;
+location.href='https://wa.me/77084959352?text='+encodeURIComponent(text);
+}
+function changeLang(){
+if(lang.value==='kz'){
+document.getElementById('name').placeholder='Жолаушының аты';
+document.getElementById('from').placeholder='Қай жерден алу керек';
+document.getElementById('to').placeholder='Қайда барамыз';
+}else{
+document.getElementById('name').placeholder='Имя пассажира';
+document.getElementById('from').placeholder='Откуда забрать';
+document.getElementById('to').placeholder='Куда ехать';
+}
+}
+</script>
+</body>
+</html>
