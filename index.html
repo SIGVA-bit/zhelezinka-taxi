@@ -45,34 +45,60 @@ button{background:#ffc107;border:0;font-weight:bold}
 </div>
 
 <script>
-function order(){
-let name=document.getElementById('name').value;
-let from=document.getElementById('from').value;
-let to=document.getElementById('to').value;
-let time=document.getElementById('time').value;
-let pay=document.getElementById('payment').value;
-if(!name||!from||!to){alert('Заполните имя, адрес подачи и место назначения');return}
-let hour=time?new Date(time).getHours():new Date().getHours();
-let price=(hour>=22||hour<6)?800:500;
-let text=`Здравствуйте! Хочу заказать «Железинка Такси».
-Имя: ${name}
-Откуда: ${from}
-Куда: ${to}
-Время: ${time||'Сейчас'}
+  <script>
+function order() {
+  const name = document.getElementById("name").value.trim();
+  const from = document.getElementById("from").value.trim();
+  const to = document.getElementById("to").value.trim();
+  const timeValue = document.getElementById("time").value;
+  const payment = document.getElementById("payment").value;
+
+  if (!name || !from || !to) {
+    alert("Заполните имя, адрес подачи и место назначения");
+    return;
+  }
+
+  let hour = new Date().getHours();
+
+  if (timeValue) {
+    hour = new Date(timeValue).getHours();
+  }
+
+  const price = hour >= 22 || hour < 6 ? 800 : 500;
+
+  const tripTime = timeValue
+    ? new Date(timeValue).toLocaleString("ru-RU")
+    : "Сейчас";
+
+  const message =
+`Здравствуйте! Хочу заказать «Железинка Такси».
+
+Имя пассажира: ${name}
+Откуда забрать: ${from}
+Куда ехать: ${to}
+Время поездки: ${tripTime}
 Стоимость: ${price} ₸
-Оплата: ${pay}`;
-location.href='https://wa.me/77084959352?text='+encodeURIComponent(text);
+Способ оплаты: ${payment}`;
+
+  const whatsappUrl =
+    "https://wa.me/77084959352?text=" +
+    encodeURIComponent(message);
+
+  window.location.href = whatsappUrl;
 }
-function changeLang(){
-if(lang.value==='kz'){
-document.getElementById('name').placeholder='Жолаушының аты';
-document.getElementById('from').placeholder='Қай жерден алу керек';
-document.getElementById('to').placeholder='Қайда барамыз';
-}else{
-document.getElementById('name').placeholder='Имя пассажира';
-document.getElementById('from').placeholder='Откуда забрать';
-document.getElementById('to').placeholder='Куда ехать';
-}
+
+function changeLang() {
+  const language = document.getElementById("lang").value;
+
+  if (language === "kz") {
+    document.getElementById("name").placeholder = "Жолаушының аты";
+    document.getElementById("from").placeholder = "Қай жерден алу керек";
+    document.getElementById("to").placeholder = "Қайда барамыз";
+  } else {
+    document.getElementById("name").placeholder = "Имя пассажира";
+    document.getElementById("from").placeholder = "Откуда забрать";
+    document.getElementById("to").placeholder = "Куда ехать";
+  }
 }
 </script>
 </body>
