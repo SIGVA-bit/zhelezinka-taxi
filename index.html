@@ -132,15 +132,24 @@ function sendOrder(){
  const name=$("name").value.trim();
  let from,to,price;
 
- if($("type").value==="place"){
-  from=$("from").value.trim();to=$("to").value.trim();
-  const hour=$("time").value?new Date($("time").value).getHours():new Date().getHours();
-  price=hour>=0&&hour<6?800:500;
- }else{
-  from=$("areaFrom").value;to=$("areaTo").value;
-  price=from==="Железинка"&&fares[to]?fares[to]:
-   to==="Железинка"&&fares[from]?fares[from]:"уточняется диспетчером";
- }
+ if (!name || !from || !to) {
+  alert(t.error);
+  return;
+}
+
+if (
+  $("type").value === "area" &&
+  from === "Железинка" &&
+  to === "Железинка"
+) {
+  alert(
+    kzLang
+      ? "Железинкадан Железинкаға сапар қолжетімсіз."
+      : "Поездка из Железинки в Железинку недоступна."
+  );
+  return;
+}
+
 
  if(!name||!from||!to){alert(t.error);return}
 
