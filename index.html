@@ -1,80 +1,286 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Железинка Такси</title>
-<style>
-body{margin:0;background:#f4f4f4;font-family:Arial;color:#202124}
-.app{max-width:480px;margin:auto;background:white;min-height:100vh;padding:22px;box-sizing:border-box}
-h1{text-align:center;background:#ffc107;padding:18px;border-radius:16px}
-input,select,button{width:100%;padding:15px;margin:7px 0;box-sizing:border-box;border-radius:10px;border:1px solid #ccc;font-size:16px}
-button{background:#ffc107;border:0;font-weight:bold}
-.info{background:#fff8d6;padding:14px;border-radius:10px;margin:12px 0}
-.small{text-align:center;color:#666;font-size:13px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Железинка Такси</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f4f4;
+      color: #202124;
+      font-family: Arial, sans-serif;
+    }
+
+    .app {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 20px;
+      background: #ffffff;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      padding: 18px 10px;
+      border-radius: 16px;
+      background: #ffc107;
+      text-align: center;
+      font-size: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px;
+      border: 1px solid #cccccc;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 18px;
+      border: none;
+      background: #ffc107;
+      color: #202124;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .info {
+      margin-top: 18px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #fff8d6;
+      line-height: 1.7;
+    }
+
+    .small {
+      margin-top: 18px;
+      color: #666666;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .whatsapp {
+      color: #168c42;
+      font-weight: bold;
+    }
+  </style>
 </head>
+
 <body>
-<div class="app">
-<h1>🚕 Железинка Такси</h1>
+  <main class="app">
+    <h1 id="title">🚕 Железинка Такси</h1>
 
-<select id="lang" onchange="changeLang()">
-<option value="ru">Русский</option>
-<option value="kz">Қазақша</option>
-</select>
+    <label id="languageLabel" for="language">Язык</label>
+    <select id="language" onchange="changeLanguage()">
+      <option value="ru">Русский</option>
+      <option value="kz">Қазақша</option>
+    </select>
 
-<input id="name" placeholder="Имя пассажира">
-<input id="from" placeholder="Откуда забрать">
-<input id="to" placeholder="Куда ехать">
-<input id="time" type="datetime-local">
+    <label id="nameLabel" for="name">Имя пассажира</label>
+    <input id="name" type="text" placeholder="Введите имя">
 
-<select id="payment">
-<option>Наличные</option>
-<option>Kaspi</option>
-<option>Halyk</option>
-</select>
+    <label id="fromLabel" for="from">Откуда забрать</label>
+    <input id="from" type="text" placeholder="Укажите адрес или ориентир">
 
-<div class="info">
-Днём: <b>500 ₸</b><br>
-Ночью с 00:00 до 06:00: <b>800 ₸</b><br>
-За пределы Железинки: уточняется диспетчером
-</div>
+    <label id="toLabel" for="to">Куда ехать</label>
+    <input id="to" type="text" placeholder="Укажите адрес или ориентир">
 
-<button onclick="order()">ЗАКАЗАТЬ ТАКСИ</button>
-<p class="small">WhatsApp: +7 708 485 93 52</p>
-</div>
+    <label id="timeLabel" for="time">Время поездки</label>
+    <input id="time" type="datetime-local">
 
-<script>
-function order(){
-let name=document.getElementById('name').value;
-let from=document.getElementById('from').value;
-let to=document.getElementById('to').value;
-let time=document.getElementById('time').value;
-let pay=document.getElementById('payment').value;
-if(!name||!from||!to){alert('Заполните имя, адрес подачи и место назначения');return}
-let hour=time?new Date(time).getHours():new Date().getHours();
-let price=(hour>=22||hour<6)?800:500;
-let text=`Здравствуйте! Хочу заказать «Железинка Такси».
-Имя: ${name}
-Откуда: ${from}
-Куда: ${to}
-Время: ${time||'Сейчас'}
+    <label id="paymentLabel" for="payment">Способ оплаты</label>
+    <select id="payment">
+      <option value="Наличные">Наличные</option>
+      <option value="Kaspi">Kaspi</option>
+      <option value="Halyk">Halyk</option>
+    </select>
+
+    <div class="info">
+      <span id="dayText">Поездка по Железинке днём:</span>
+      <b>500 ₸</b><br>
+
+      <span id="nightText">Ночная поездка с 00:00 до 06:00:</span>
+      <b>800 ₸</b><br>
+
+      <span id="outsideText">За пределы Железинки:</span>
+      <span id="dispatcherText">уточняется диспетчером</span>
+    </div>
+
+    <button id="orderButton" onclick="order()">
+      ЗАКАЗАТЬ ТАКСИ
+    </button>
+
+    <p class="small">
+      <span id="whatsappText">WhatsApp для заказа:</span><br>
+      <span class="whatsapp">+7 708 485 93 52</span>
+    </p>
+  </main>
+
+  <script>
+    const whatsappNumber = "77084859352";
+
+    function order() {
+      const language = document.getElementById("language").value;
+
+      const name = document.getElementById("name").value.trim();
+      const from = document.getElementById("from").value.trim();
+      const to = document.getElementById("to").value.trim();
+      const timeValue = document.getElementById("time").value;
+      const payment = document.getElementById("payment").value;
+
+      if (!name || !from || !to) {
+        if (language === "kz") {
+          alert("Аты-жөніңізді, қай жерден алу керектігін және баратын жерді толтырыңыз.");
+        } else {
+          alert("Заполните имя, адрес подачи и место назначения.");
+        }
+
+        return;
+      }
+
+      let hour = new Date().getHours();
+
+      if (timeValue) {
+        hour = new Date(timeValue).getHours();
+      }
+
+      const price = hour >= 22 || hour < 6 ? 800 : 500;
+
+      let tripTime;
+
+      if (timeValue) {
+        tripTime = new Date(timeValue).toLocaleString(
+          language === "kz" ? "kk-KZ" : "ru-RU"
+        );
+      } else {
+        tripTime = language === "kz" ? "Қазір" : "Сейчас";
+      }
+
+      let message;
+
+      if (language === "kz") {
+        message =
+`Сәлеметсіз бе! «Железинка Такси» көлігіне тапсырыс бергім келеді.
+
+Жолаушының аты: ${name}
+Қай жерден алу керек: ${from}
+Қайда барамыз: ${to}
+Жол жүру уақыты: ${tripTime}
+Бағасы: ${price} ₸
+Төлем түрі: ${payment}`;
+      } else {
+        message =
+`Здравствуйте! Хочу заказать «Железинка Такси».
+
+Имя пассажира: ${name}
+Откуда забрать: ${from}
+Куда ехать: ${to}
+Время поездки: ${tripTime}
 Стоимость: ${price} ₸
-Оплата: ${pay}`;
-location.href='https://wa.me/77084859352?text='+encodeURIComponent(text);
-}
-function changeLang(){
-if(lang.value==='kz'){
-document.getElementById('name').placeholder='Жолаушының аты';
-document.getElementById('from').placeholder='Қай жерден алу керек';
-document.getElementById('to').placeholder='Қайда барамыз';
-}else{
-document.getElementById('name').placeholder='Имя пассажира';
-document.getElementById('from').placeholder='Откуда забрать';
-document.getElementById('to').placeholder='Куда ехать';
-}
-}
-</script>
+Способ оплаты: ${payment}`;
+      }
+
+      const whatsappUrl =
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        encodeURIComponent(message);
+
+      window.location.href = whatsappUrl;
+    }
+
+    function changeLanguage() {
+      const language = document.getElementById("language").value;
+
+      const payment = document.getElementById("payment");
+
+      if (language === "kz") {
+        document.documentElement.lang = "kk";
+
+        document.getElementById("title").textContent = "🚕 Железинка Такси";
+        document.getElementById("languageLabel").textContent = "Тіл";
+        document.getElementById("nameLabel").textContent = "Жолаушының аты";
+        document.getElementById("fromLabel").textContent = "Қай жерден алу керек";
+        document.getElementById("toLabel").textContent = "Қайда барамыз";
+        document.getElementById("timeLabel").textContent = "Жол жүру уақыты";
+        document.getElementById("paymentLabel").textContent = "Төлем түрі";
+
+        document.getElementById("name").placeholder = "Атыңызды енгізіңіз";
+        document.getElementById("from").placeholder = "Мекенжайды немесе бағдарды көрсетіңіз";
+        document.getElementById("to").placeholder = "Мекенжайды немесе бағдарды көрсетіңіз";
+
+        document.getElementById("dayText").textContent =
+          "Күндіз Железинка бойынша:";
+        document.getElementById("nightText").textContent =
+          "22:00-ден 06:00-ге дейін түнгі тариф:";
+        document.getElementById("outsideText").textContent =
+          "Железинкадан тыс:";
+        document.getElementById("dispatcherText").textContent =
+          "диспетчерден нақтылаңыз";
+        document.getElementById("orderButton").textContent =
+          "ТАКСИГЕ ТАПСЫРЫС БЕРУ";
+        document.getElementById("whatsappText").textContent =
+          "Тапсырысқа арналған WhatsApp:";
+
+        payment.options[0].text = "Қолма-қол ақша";
+        payment.options[1].text = "Kaspi";
+        payment.options[2].text = "Halyk";
+      } else {
+        document.documentElement.lang = "ru";
+
+        document.getElementById("title").textContent = "🚕 Железинка Такси";
+        document.getElementById("languageLabel").textContent = "Язык";
+        document.getElementById("nameLabel").textContent = "Имя пассажира";
+        document.getElementById("fromLabel").textContent = "Откуда забрать";
+        document.getElementById("toLabel").textContent = "Куда ехать";
+        document.getElementById("timeLabel").textContent = "Время поездки";
+        document.getElementById("paymentLabel").textContent = "Способ оплаты";
+
+        document.getElementById("name").placeholder = "Введите имя";
+        document.getElementById("from").placeholder = "Укажите адрес или ориентир";
+        document.getElementById("to").placeholder = "Укажите адрес или ориентир";
+
+        document.getElementById("dayText").textContent =
+          "Поездка по Железинке днём:";
+        document.getElementById("nightText").textContent =
+          "Ночная поездка с 22:00 до 06:00:";
+        document.getElementById("outsideText").textContent =
+          "За пределы Железинки:";
+        document.getElementById("dispatcherText").textContent =
+          "уточняется диспетчером";
+        document.getElementById("orderButton").textContent =
+          "ЗАКАЗАТЬ ТАКСИ";
+        document.getElementById("whatsappText").textContent =
+          "WhatsApp для заказа:";
+
+        payment.options[0].text = "Наличные";
+        payment.options[1].text = "Kaspi";
+        payment.options[2].text = "Halyk";
+      }
+    }
+  </script>
 </body>
 </html>
+
 
