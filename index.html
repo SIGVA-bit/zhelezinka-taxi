@@ -182,19 +182,19 @@
   </main>
 
   <script>
-const whatsappNumber="77084859352";
+const whatsappNumber = "77084859352";
 
-const districtPrices={
-  "Береговое":2000,
-  "Башмачное":3000,
-  "Прииртышское":4000,
-  "Таможня":5000,
-  "Агрогородок":5000,
-  "Моисеевка":2500,
-  "Пятирыжск":5000
+const districtPrices = {
+  "Береговое": 2000,
+  "Башмачное": 3000,
+  "Прииртышское": 4000,
+  "Таможня": 5000,
+  "Агрогородок": 5000,
+  "Моисеевка": 2500,
+  "Пятирыжск": 5000
 };
 
-const places=[
+const places = [
   "Железинка",
   "Береговое",
   "Башмачное",
@@ -205,146 +205,148 @@ const places=[
   "Пятирыжск"
 ];
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const ru={
-language:"Язык",
-name:"Имя пассажира",
-namePlaceholder:"Введите имя",
-type:"Тип поездки",
-place:"По месту",
-district:"По району",
-from:"Откуда забрать",
-to:"Куда ехать",
-address:"Адрес или ориентир",
-districtFrom:"Откуда",
-districtTo:"Куда",
-time:"Время поездки",
-payment:"Способ оплаты",
-cash:"Наличные",
-placePrice:"Поездка по месту: 500 ₸",
-nightPrice:"С 00:00 до 06:00: 800 ₸",
-districtPrice:"По району: цена автоматически",
-order:"ЗАКАЗАТЬ ТАКСИ",
-now:"Сейчас",
-nameError:"Введите имя пассажира.",
-routeError:"Заполните маршрут.",
-unavailable:"Поездка из Железинки в Железинку недоступна.",
-message:"Здравствуйте! Хочу заказать «Такси Родное»."
-districtFromAddress:"Адрес отправления",
-districtToAddress:"Адрес назначения",
-addressPlaceholder:"Улица, дом или ориентир",
-addressError:"Укажите оба адреса."
-
+const ru = {
+  language: "Язык",
+  name: "Имя пассажира",
+  namePlaceholder: "Введите имя",
+  type: "Тип поездки",
+  place: "По месту",
+  district: "По району",
+  from: "Откуда забрать",
+  to: "Куда ехать",
+  address: "Адрес или ориентир",
+  districtFrom: "Откуда",
+  districtTo: "Куда",
+  districtFromAddress: "Адрес отправления",
+  districtToAddress: "Адрес назначения",
+  addressPlaceholder: "Улица, дом или ориентир",
+  time: "Время поездки",
+  payment: "Способ оплаты",
+  cash: "Наличные",
+  placePrice: "Поездка по месту: 500 ₸",
+  nightPrice: "С 00:00 до 06:00: 800 ₸",
+  districtPrice: "По району: цена автоматически",
+  order: "ЗАКАЗАТЬ ТАКСИ",
+  now: "Сейчас",
+  nameError: "Введите имя пассажира.",
+  routeError: "Заполните маршрут.",
+  addressError: "Укажите оба адреса.",
+  unavailable: "Поездка из Железинки в Железинку недоступна.",
+  message: "Здравствуйте! Хочу заказать «Такси Родное»."
 };
 
-const kz={
-language:"Тіл",
-name:"Жолаушының аты",
-namePlaceholder:"Атыңызды енгізіңіз",
-type:"Жол түрі",
-place:"Мекенжай бойынша",
-district:"Аудан бойынша",
-from:"Қайдан алу керек",
-to:"Қайда барамыз",
-address:"Мекенжай немесе бағдар",
-districtFrom:"Қайдан",
-districtTo:"Қайда",
-time:"Жол жүру уақыты",
-payment:"Төлем түрі",
-cash:"Қолма-қол ақша",
-placePrice:"Мекенжай бойынша: 500 ₸",
-nightPrice:"00:00-ден 06:00-ге дейін: 800 ₸",
-districtPrice:"Аудан бойынша: баға автоматты түрде",
-order:"ТАКСИГЕ ТАПСЫРЫС БЕРУ",
-now:"Қазір",
-nameError:"Жолаушының атын енгізіңіз.",
-routeError:"Бағытты толтырыңыз.",
-unavailable:"Железинкадан Железинкаға сапар қолжетімсіз.",
-message:"Сәлеметсіз бе! «Такси Родное» көлігіне тапсырыс бергім келеді."
-districtFromAddress:"Жөнелту мекенжайы",
-districtToAddress:"Баратын мекенжай",
-addressPlaceholder:"Көше, үй немесе бағдар",
-addressError:"Екі мекенжайды да көрсетіңіз."
+const kz = {
+  language: "Тіл",
+  name: "Жолаушының аты",
+  namePlaceholder: "Атыңызды енгізіңіз",
+  type: "Жол түрі",
+  place: "Мекенжай бойынша",
+  district: "Аудан бойынша",
+  from: "Қайдан алу керек",
+  to: "Қайда барамыз",
+  address: "Мекенжай немесе бағдар",
+  districtFrom: "Қайдан",
+  districtTo: "Қайда",
+  districtFromAddress: "Жөнелту мекенжайы",
+  districtToAddress: "Баратын мекенжай",
+  addressPlaceholder: "Көше, үй немесе бағдар",
+  time: "Жол жүру уақыты",
+  payment: "Төлем түрі",
+  cash: "Қолма-қол ақша",
+  placePrice: "Мекенжай бойынша: 500 ₸",
+  nightPrice: "00:00-ден 06:00-ге дейін: 800 ₸",
+  districtPrice: "Аудан бойынша: баға автоматты түрде",
+  order: "ТАКСИГЕ ТАПСЫРЫС БЕРУ",
+  now: "Қазір",
+  nameError: "Жолаушының атын енгізіңіз.",
+  routeError: "Бағытты толтырыңыз.",
+  addressError: "Екі мекенжайды да көрсетіңіз.",
+  unavailable: "Железинкадан Железинкаға сапар қолжетімсіз.",
+  message: "Сәлеметсіз бе! «Такси Родное» көлігіне тапсырыс бергім келеді."
 };
 
-const languageSelect=$("languageSelect");
-const tripType=$("tripType");
-const districtFrom=$("districtFrom");
-const districtTo=$("districtTo");
-const orderButton=$("orderButton");
+const languageSelect = $("languageSelect");
+const tripType = $("tripType");
+const districtFrom = $("districtFrom");
+const districtTo = $("districtTo");
+const orderButton = $("orderButton");
 
-places.forEach(place=>{
-  districtFrom.add(new Option(place,place));
-  districtTo.add(new Option(place,place));
+places.forEach(place => {
+  districtFrom.add(new Option(place, place));
+  districtTo.add(new Option(place, place));
 });
 
-function text(){
-  return languageSelect.value==="kz"?kz:ru;
+function getText() {
+  return languageSelect.value === "kz" ? kz : ru;
 }
 
-function translateInterface(){
-  const t=text();
-  const kzLang=languageSelect.value==="kz";
+function translateInterface() {
+  const t = getText();
 
-  $("languageLabel").textContent=t.language;
-  $("nameLabel").textContent=t.name;
-  $("typeLabel").textContent=t.type;
-  $("fromLabel").textContent=t.from;
-  $("toLabel").textContent=t.to;
-  $("districtFromLabel").textContent=t.districtFrom;
-  $("districtToLabel").textContent=t.districtTo;
-  $("timeLabel").textContent=t.time;
-  $("paymentLabel").textContent=t.payment;
+  $("languageLabel").textContent = t.language;
+  $("nameLabel").textContent = t.name;
+  $("typeLabel").textContent = t.type;
+  $("fromLabel").textContent = t.from;
+  $("toLabel").textContent = t.to;
+  $("districtFromLabel").textContent = t.districtFrom;
+  $("districtToLabel").textContent = t.districtTo;
+  $("districtFromAddressLabel").textContent = t.districtFromAddress;
+  $("districtToAddressLabel").textContent = t.districtToAddress;
+  $("timeLabel").textContent = t.time;
+  $("paymentLabel").textContent = t.payment;
 
-  $("placePriceText").textContent=t.placePrice;
-  $("nightPriceText").textContent=t.nightPrice;
-  $("districtPriceText").textContent=t.districtPrice;
+  $("placePriceText").textContent = t.placePrice;
+  $("nightPriceText").textContent = t.nightPrice;
+  $("districtPriceText").textContent = t.districtPrice;
+  orderButton.textContent = t.order;
 
-  orderButton.textContent=t.order;
+  tripType.options[0].textContent = t.place;
+  tripType.options[1].textContent = t.district;
 
-  tripType.options[0].textContent=t.place;
-  tripType.options[1].textContent=t.district;
+  $("name").placeholder = t.namePlaceholder;
+  $("from").placeholder = t.address;
+  $("to").placeholder = t.address;
+  $("districtFromAddress").placeholder = t.addressPlaceholder;
+  $("districtToAddress").placeholder = t.addressPlaceholder;
+  $("payment").options[0].textContent = t.cash;
 
-  $("name").placeholder=t.namePlaceholder;
-  $("from").placeholder=t.address;
-  $("to").placeholder=t.address;
-  $("payment").options[0].textContent=t.cash;
-
-  document.documentElement.lang=kzLang?"kk":"ru";
+  document.documentElement.lang =
+    languageSelect.value === "kz" ? "kk" : "ru";
 }
 
-function showTripType(){
-  const district=tripType.value==="district";
-  $("placeFields").style.display=district?"none":"block";
-  $("districtFields").style.display=district?"block":"none";
+function showTripType() {
+  const district = tripType.value === "district";
+  $("placeFields").style.display = district ? "none" : "block";
+  $("districtFields").style.display = district ? "block" : "none";
 }
 
-function districtPrice(){
-  const from=districtFrom.value;
-  const to=districtTo.value;
+function getDistrictPrice() {
+  const from = districtFrom.value;
+  const to = districtTo.value;
 
-  if(from==="Железинка"&&to==="Железинка"){
+  if (from === "Железинка" && to === "Железинка") {
     return "unavailable";
   }
 
-  if(from==="Железинка"&&districtPrices[to]){
+  if (from === "Железинка" && districtPrices[to]) {
     return districtPrices[to];
   }
 
-  if(to==="Железинка"&&districtPrices[from]){
+  if (to === "Железинка" && districtPrices[from]) {
     return districtPrices[from];
   }
 
   return "dispatcher";
 }
 
-function sendOrder(){
-  const t=text();
-  const kzLang=languageSelect.value==="kz";
-  const name=$("name").value.trim();
+function sendOrder() {
+  const t = getText();
+  const kzLang = languageSelect.value === "kz";
+  const name = $("name").value.trim();
 
-  if(!name){
+  if (!name) {
     alert(t.nameError);
     return;
   }
@@ -352,79 +354,85 @@ function sendOrder(){
   let from;
   let to;
   let price;
-  let fromAddress="";
-  let toAddress="";
+  let fromAddress = "";
+  let toAddress = "";
 
+  if (tripType.value === "place") {
+    from = $("from").value.trim();
+    to = $("to").value.trim();
 
-  if(tripType.value==="place"){
-    from=$("from").value.trim();
-    to=$("to").value.trim();
-
-    if(!from||!to){
+    if (!from || !to) {
       alert(t.routeError);
       return;
     }
 
-    const hour=$("time").value
-      ?new Date($("time").value).getHours()
-      :new Date().getHours();
+    const hour = $("time").value
+      ? new Date($("time").value).getHours()
+      : new Date().getHours();
 
-    price=hour<6?800:500;
-  }else{
-    from=districtFrom.value;
-    to=districtTo.value;
-    fromAddress=$("districtFromAddress").value.trim();
-toAddress=$("districtToAddress").value.trim();
+    price = hour < 6 ? 800 : 500;
+  } else {
+    from = districtFrom.value;
+    to = districtTo.value;
+    fromAddress = $("districtFromAddress").value.trim();
+    toAddress = $("districtToAddress").value.trim();
 
-if(!fromAddress||!toAddress){
-  alert(t.addressError);
-  return;
-}
+    if (!fromAddress || !toAddress) {
+      alert(t.addressError);
+      return;
+    }
 
-    price=districtPrice();
+    price = getDistrictPrice();
 
-    if(price==="unavailable"){
+    if (price === "unavailable") {
       alert(t.unavailable);
       return;
     }
 
-    if(price==="dispatcher"){
-      price=kzLang
-        ?"Диспетчерден нақтылаңыз"
-        :"Уточняется диспетчером";
+    if (price === "dispatcher") {
+      price = kzLang
+        ? "Диспетчерден нақтылаңыз"
+        : "Уточняется диспетчером";
     }
   }
 
-  const time=$("time").value||t.now;
-  const payment=$("payment").value==="Наличные"&&kzLang
-    ?"Қолма-қол ақша"
-    :$("payment").value;
+  const time = $("time").value || t.now;
 
-  const message=
+  const payment =
+    $("payment").value === "Наличные" && kzLang
+      ? "Қолма-қол ақша"
+      : $("payment").value;
+
+  const addressText = kzLang
+    ? `Мекенжайы: ${fromAddress}`
+    : `Адрес: ${fromAddress}`;
+
+  const destinationText = kzLang
+    ? `Мекенжайы: ${toAddress}`
+    : `Адрес: ${toAddress}`;
+
+  const message =
 `${t.message}
 
-${t.name}: ${name}
-${t.from}: ${from}
-Адрес: ${fromAddress}
-${t.to}: ${to}
-Адрес: ${toAddress}
+${kzLang ? "Жолаушы" : "Пассажир"}: ${name}
+${kzLang ? "Қайдан" : "Откуда"}: ${from}
+${addressText}
+${kzLang ? "Қайда" : "Куда"}: ${to}
+${destinationText}
 ${t.time}: ${time}
-${kzLang?"Бағасы":"Стоимость"}: ${price}${typeof price==="number"?" ₸":""}
+${kzLang ? "Бағасы" : "Стоимость"}: ${price}${typeof price === "number" ? " ₸" : ""}
 ${t.payment}: ${payment}`;
 
-  location.href=
-    "https://wa.me/"+whatsappNumber+
-    "?text="+encodeURIComponent(message);
+  window.location.href =
+    "https://wa.me/" +
+    whatsappNumber +
+    "?text=" +
+    encodeURIComponent(message);
 }
 
-languageSelect.addEventListener("change",translateInterface);
-tripType.addEventListener("change",showTripType);
-orderButton.addEventListener("click",sendOrder);
+languageSelect.addEventListener("change", translateInterface);
+tripType.addEventListener("change", showTripType);
+orderButton.addEventListener("click", sendOrder);
 
 translateInterface();
-$("districtFromAddressLabel").textContent=t.districtFromAddress;
-$("districtToAddressLabel").textContent=t.districtToAddress;
-$("districtFromAddress").placeholder=t.addressPlaceholder;
-$("districtToAddress").placeholder=t.addressPlaceholder;
-
 </script>
