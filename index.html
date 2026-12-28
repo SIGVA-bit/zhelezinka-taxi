@@ -106,29 +106,42 @@
 
     <section id="placeFields">
 
-      <label id="fromLabel">Откуда забрать</label>
-      <input
-        id="from"
-        type="text"
-        placeholder="Адрес или ориентир"
-      >
+  <label id="fromLabel">Откуда забрать</label>
+  <input id="from" type="text" placeholder="Адрес или ориентир">
 
-      <label id="toLabel">Куда ехать</label>
-      <input
-        id="to"
-        type="text"
-        placeholder="Адрес или ориентир"
-      >
+  <label id="toLabel">Куда ехать</label>
+  <input id="to" type="text" placeholder="Адрес или ориентир">
 
-    </section>
+</section>
 
-    <section id="districtFields" style="display: none;">
+<section id="districtFields" style="display:none">
 
-      <label id="districtFromLabel">Откуда</label>
-      <select id="districtFrom"></select>
+  <label id="districtFromLabel">Откуда</label>
+  <select id="districtFrom"></select>
 
-      <label id="districtToLabel">Куда</label>
-      <select id="districtTo"></select>
+  <label id="districtFromAddressLabel">
+    Адрес отправления
+  </label>
+  <input
+    id="districtFromAddress"
+    type="text"
+    placeholder="Улица, дом или ориентир"
+  >
+
+  <label id="districtToLabel">Куда</label>
+  <select id="districtTo"></select>
+
+  <label id="districtToAddressLabel">
+    Адрес назначения
+  </label>
+  <input
+    id="districtToAddress"
+    type="text"
+    placeholder="Улица, дом или ориентир"
+  >
+
+</section>
+
 
     </section>
 
@@ -218,6 +231,11 @@ nameError:"Введите имя пассажира.",
 routeError:"Заполните маршрут.",
 unavailable:"Поездка из Железинки в Железинку недоступна.",
 message:"Здравствуйте! Хочу заказать «Такси Родное»."
+districtFromAddress:"Адрес отправления",
+districtToAddress:"Адрес назначения",
+addressPlaceholder:"Улица, дом или ориентир",
+addressError:"Укажите оба адреса."
+
 };
 
 const kz={
@@ -244,6 +262,10 @@ nameError:"Жолаушының атын енгізіңіз.",
 routeError:"Бағытты толтырыңыз.",
 unavailable:"Железинкадан Железинкаға сапар қолжетімсіз.",
 message:"Сәлеметсіз бе! «Такси Родное» көлігіне тапсырыс бергім келеді."
+districtFromAddress:"Жөнелту мекенжайы",
+districtToAddress:"Баратын мекенжай",
+addressPlaceholder:"Көше, үй немесе бағдар",
+addressError:"Екі мекенжайды да көрсетіңіз."
 };
 
 const languageSelect=$("languageSelect");
@@ -330,6 +352,9 @@ function sendOrder(){
   let from;
   let to;
   let price;
+  let fromAddress="";
+  let toAddress="";
+
 
   if(tripType.value==="place"){
     from=$("from").value.trim();
@@ -348,6 +373,14 @@ function sendOrder(){
   }else{
     from=districtFrom.value;
     to=districtTo.value;
+    fromAddress=$("districtFromAddress").value.trim();
+toAddress=$("districtToAddress").value.trim();
+
+if(!fromAddress||!toAddress){
+  alert(t.addressError);
+  return;
+}
+
     price=districtPrice();
 
     if(price==="unavailable"){
@@ -372,7 +405,9 @@ function sendOrder(){
 
 ${t.name}: ${name}
 ${t.from}: ${from}
+Адрес: ${fromAddress}
 ${t.to}: ${to}
+Адрес: ${toAddress}
 ${t.time}: ${time}
 ${kzLang?"Бағасы":"Стоимость"}: ${price}${typeof price==="number"?" ₸":""}
 ${t.payment}: ${payment}`;
@@ -387,4 +422,9 @@ tripType.addEventListener("change",showTripType);
 orderButton.addEventListener("click",sendOrder);
 
 translateInterface();
+$("districtFromAddressLabel").textContent=t.districtFromAddress;
+$("districtToAddressLabel").textContent=t.districtToAddress;
+$("districtFromAddress").placeholder=t.addressPlaceholder;
+$("districtToAddress").placeholder=t.addressPlaceholder;
+
 </script>
