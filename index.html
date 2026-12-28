@@ -169,311 +169,222 @@
   </main>
 
   <script>
-    const whatsappNumber = "77084859352";
+const whatsappNumber="77084859352";
 
-    const districtPrices = {
-      "Береговое": 2000,
-      "Башмачное": 3000,
-      "Прииртышское": 4000,
-      "Таможня": 5000,
-      "Агрогородок": 5000,
-      "Моисеевка": 2500,
-      "Пятирыжск": 5000
-    };
+const districtPrices={
+  "Береговое":2000,
+  "Башмачное":3000,
+  "Прииртышское":4000,
+  "Таможня":5000,
+  "Агрогородок":5000,
+  "Моисеевка":2500,
+  "Пятирыжск":5000
+};
 
-    const places = [
-      "Железинка",
-      "Береговое",
-      "Башмачное",
-      "Прииртышское",
-      "Таможня",
-      "Агрогородок",
-      "Моисеевка",
-      "Пятирыжск"
-    ];
+const places=[
+  "Железинка",
+  "Береговое",
+  "Башмачное",
+  "Прииртышское",
+  "Таможня",
+  "Агрогородок",
+  "Моисеевка",
+  "Пятирыжск"
+];
 
-    const russian = {
-      language: "Язык",
-      name: "Имя пассажира",
-      namePlaceholder: "Введите имя",
-      type: "Тип поездки",
-      place: "По месту",
-      district: "По району",
-      from: "Откуда забрать",
-      to: "Куда ехать",
-      addressPlaceholder: "Адрес или ориентир",
-      districtFrom: "Откуда",
-      districtTo: "Куда",
-      time: "Время поездки",
-      payment: "Способ оплаты",
-      cash: "Наличные",
-      placePrice: "Поездка по месту: <b>500 ₸</b>",
-      nightPrice: "С 00:00 до 06:00: <b>800 ₸</b>",
-      districtPrice: "По району: цена автоматически",
-      currentPrice: "Стоимость:",
-      order: "ЗАКАЗАТЬ ТАКСИ",
-      now: "Сейчас",
-      nameError: "Введите имя пассажира.",
-      routeError: "Заполните маршрут.",
-      unavailable: "Поездка из Железинки в Железинку недоступна.",
-      dispatcher: "Уточняется диспетчером",
-      messageStart: "Здравствуйте! Хочу заказать «Такси Родное».",
-      passenger: "Пассажир",
-      fromMessage: "Откуда",
-      toMessage: "Куда",
-      timeMessage: "Время",
-      priceMessage: "Стоимость",
-      paymentMessage: "Способ оплаты"
-    };
+const $=id=>document.getElementById(id);
 
-    const kazakh = {
-      language: "Тіл",
-      name: "Жолаушының аты",
-      namePlaceholder: "Атыңызды енгізіңіз",
-      type: "Жол түрі",
-      place: "Мекенжай бойынша",
-      district: "Аудан бойынша",
-      from: "Қай жерден алу керек",
-      to: "Қайда барамыз",
-      addressPlaceholder: "Мекенжай немесе бағдар",
-      districtFrom: "Қайдан",
-      districtTo: "Қайда",
-      time: "Жол жүру уақыты",
-      payment: "Төлем түрі",
-      cash: "Қолма-қол ақша",
-      placePrice: "Мекенжай бойынша: <b>500 ₸</b>",
-      nightPrice: "00:00-ден 06:00-ге дейін: <b>800 ₸</b>",
-      districtPrice: "Аудан бойынша: баға автоматты түрде",
-      currentPrice: "Бағасы:",
-      order: "ТАКСИГЕ ТАПСЫРЫС БЕРУ",
-      now: "Қазір",
-      nameError: "Жолаушының атын енгізіңіз.",
-      routeError: "Бағытты толтырыңыз.",
-      unavailable: "Железинкадан Железинкаға сапар қолжетімсіз.",
-      dispatcher: "Диспетчерден нақтылаңыз",
-      messageStart: "Сәлеметсіз бе! «Такси Родное» көлігіне тапсырыс бергім келеді.",
-      passenger: "Жолаушы",
-      fromMessage: "Қайдан",
-      toMessage: "Қайда",
-      timeMessage: "Уақыты",
-      priceMessage: "Бағасы",
-      paymentMessage: "Төлем түрі"
-    };
+const ru={
+language:"Язык",
+name:"Имя пассажира",
+namePlaceholder:"Введите имя",
+type:"Тип поездки",
+place:"По месту",
+district:"По району",
+from:"Откуда забрать",
+to:"Куда ехать",
+address:"Адрес или ориентир",
+districtFrom:"Откуда",
+districtTo:"Куда",
+time:"Время поездки",
+payment:"Способ оплаты",
+cash:"Наличные",
+placePrice:"Поездка по месту: 500 ₸",
+nightPrice:"С 00:00 до 06:00: 800 ₸",
+districtPrice:"По району: цена автоматически",
+order:"ЗАКАЗАТЬ ТАКСИ",
+now:"Сейчас",
+nameError:"Введите имя пассажира.",
+routeError:"Заполните маршрут.",
+unavailable:"Поездка из Железинки в Железинку недоступна.",
+message:"Здравствуйте! Хочу заказать «Такси Родное»."
+};
 
-    const languageSelect = document.getElementById("languageSelect");
-    const nameInput = document.getElementById("name");
-    const tripType = document.getElementById("tripType");
-    const fromInput = document.getElementById("from");
-    const toInput = document.getElementById("to");
-    const timeInput = document.getElementById("time");
-    const paymentSelect = document.getElementById("payment");
-    const districtFrom = document.getElementById("districtFrom");
-    const districtTo = document.getElementById("districtTo");
+const kz={
+language:"Тіл",
+name:"Жолаушының аты",
+namePlaceholder:"Атыңызды енгізіңіз",
+type:"Жол түрі",
+place:"Мекенжай бойынша",
+district:"Аудан бойынша",
+from:"Қайдан алу керек",
+to:"Қайда барамыз",
+address:"Мекенжай немесе бағдар",
+districtFrom:"Қайдан",
+districtTo:"Қайда",
+time:"Жол жүру уақыты",
+payment:"Төлем түрі",
+cash:"Қолма-қол ақша",
+placePrice:"Мекенжай бойынша: 500 ₸",
+nightPrice:"00:00-ден 06:00-ге дейін: 800 ₸",
+districtPrice:"Аудан бойынша: баға автоматты түрде",
+order:"ТАКСИГЕ ТАПСЫРЫС БЕРУ",
+now:"Қазір",
+nameError:"Жолаушының атын енгізіңіз.",
+routeError:"Бағытты толтырыңыз.",
+unavailable:"Железинкадан Железинкаға сапар қолжетімсіз.",
+message:"Сәлеметсіз бе! «Такси Родное» көлігіне тапсырыс бергім келеді."
+};
 
-    const placeFields = document.getElementById("placeFields");
-    const districtFields = document.getElementById("districtFields");
-    const currentPrice = document.getElementById("currentPrice");
-    const orderButton = document.getElementById("orderButton");
+const languageSelect=$("languageSelect");
+const tripType=$("tripType");
+const districtFrom=$("districtFrom");
+const districtTo=$("districtTo");
+const orderButton=$("orderButton");
 
-    places.forEach(function(place) {
-      districtFrom.add(new Option(place, place));
-      districtTo.add(new Option(place, place));
-    });
+places.forEach(place=>{
+  districtFrom.add(new Option(place,place));
+  districtTo.add(new Option(place,place));
+});
 
-    function getLanguageText() {
-      if (languageSelect.value === "kz") {
-        return kazakh;
-      }
+function text(){
+  return languageSelect.value==="kz"?kz:ru;
+}
 
-      return russian;
+function translateInterface(){
+  const t=text();
+  const kzLang=languageSelect.value==="kz";
+
+  $("languageLabel").textContent=t.language;
+  $("nameLabel").textContent=t.name;
+  $("typeLabel").textContent=t.type;
+  $("fromLabel").textContent=t.from;
+  $("toLabel").textContent=t.to;
+  $("districtFromLabel").textContent=t.districtFrom;
+  $("districtToLabel").textContent=t.districtTo;
+  $("timeLabel").textContent=t.time;
+  $("paymentLabel").textContent=t.payment;
+
+  $("placePriceText").textContent=t.placePrice;
+  $("nightPriceText").textContent=t.nightPrice;
+  $("districtPriceText").textContent=t.districtPrice;
+
+  orderButton.textContent=t.order;
+
+  tripType.options[0].textContent=t.place;
+  tripType.options[1].textContent=t.district;
+
+  $("name").placeholder=t.namePlaceholder;
+  $("from").placeholder=t.address;
+  $("to").placeholder=t.address;
+  $("payment").options[0].textContent=t.cash;
+
+  document.documentElement.lang=kzLang?"kk":"ru";
+}
+
+function showTripType(){
+  const district=tripType.value==="district";
+  $("placeFields").style.display=district?"none":"block";
+  $("districtFields").style.display=district?"block":"none";
+}
+
+function districtPrice(){
+  const from=districtFrom.value;
+  const to=districtTo.value;
+
+  if(from==="Железинка"&&to==="Железинка"){
+    return "unavailable";
+  }
+
+  if(from==="Железинка"&&districtPrices[to]){
+    return districtPrices[to];
+  }
+
+  if(to==="Железинка"&&districtPrices[from]){
+    return districtPrices[from];
+  }
+
+  return "dispatcher";
+}
+
+function sendOrder(){
+  const t=text();
+  const kzLang=languageSelect.value==="kz";
+  const name=$("name").value.trim();
+
+  if(!name){
+    alert(t.nameError);
+    return;
+  }
+
+  let from;
+  let to;
+  let price;
+
+  if(tripType.value==="place"){
+    from=$("from").value.trim();
+    to=$("to").value.trim();
+
+    if(!from||!to){
+      alert(t.routeError);
+      return;
     }
 
-    function translateInterface() {
-      const text = getLanguageText();
-      const isKazakh = languageSelect.value === "kz";
+    const hour=$("time").value
+      ?new Date($("time").value).getHours()
+      :new Date().getHours();
 
-      document.documentElement.lang = isKazakh ? "kk" : "ru";
+    price=hour<6?800:500;
+  }else{
+    from=districtFrom.value;
+    to=districtTo.value;
+    price=districtPrice();
 
-      document.getElementById("languageLabel").textContent = text.language;
-      document.getElementById("nameLabel").textContent = text.name;
-      document.getElementById("typeLabel").textContent = text.type;
-      document.getElementById("fromLabel").textContent = text.from;
-      document.getElementById("toLabel").textContent = text.to;
-      document.getElementById("districtFromLabel").textContent = text.districtFrom;
-      document.getElementById("districtToLabel").textContent = text.districtTo;
-      document.getElementById("timeLabel").textContent = text.time;
-      document.getElementById("paymentLabel").textContent = text.payment;
-
-      document.getElementById("placePriceText").innerHTML = text.placePrice;
-      document.getElementById("nightPriceText").innerHTML = text.nightPrice;
-      document.getElementById("districtPriceText").textContent = text.districtPrice;
-      document.getElementById("currentPriceLabel").textContent = text.currentPrice;
-
-      orderButton.textContent = text.order;
-
-      tripType.options[0].textContent = text.place;
-      tripType.options[1].textContent = text.district;
-
-      nameInput.placeholder = text.namePlaceholder;
-      fromInput.placeholder = text.addressPlaceholder;
-      toInput.placeholder = text.addressPlaceholder;
-
-      paymentSelect.options[0].textContent = text.cash;
-
-      updatePrice();
+    if(price==="unavailable"){
+      alert(t.unavailable);
+      return;
     }
 
-    function showTripType() {
-      const districtMode = tripType.value === "district";
-
-      placeFields.style.display = districtMode ? "none" : "block";
-      districtFields.style.display = districtMode ? "block" : "none";
-
-      updatePrice();
+    if(price==="dispatcher"){
+      price=kzLang
+        ?"Диспетчерден нақтылаңыз"
+        :"Уточняется диспетчером";
     }
+  }
 
-    function getDistrictPrice() {
-      const from = districtFrom.value;
-      const to = districtTo.value;
+  const time=$("time").value||t.now;
+  const payment=$("payment").value==="Наличные"&&kzLang
+    ?"Қолма-қол ақша"
+    :$("payment").value;
 
-      if (from === "Железинка" && to === "Железинка") {
-        return "unavailable";
-      }
+  const message=
+`${t.message}
 
-      if (from === "Железинка" && districtPrices[to]) {
-        return districtPrices[to];
-      }
+${t.name}: ${name}
+${t.from}: ${from}
+${t.to}: ${to}
+${t.time}: ${time}
+${kzLang?"Бағасы":"Стоимость"}: ${price}${typeof price==="number"?" ₸":""}
+${t.payment}: ${payment}`;
 
-      if (to === "Железинка" && districtPrices[from]) {
-        return districtPrices[from];
-      }
+  location.href=
+    "https://wa.me/"+whatsappNumber+
+    "?text="+encodeURIComponent(message);
+}
 
-      return "dispatcher";
-    }
+languageSelect.addEventListener("change",translateInterface);
+tripType.addEventListener("change",showTripType);
+orderButton.addEventListener("click",sendOrder);
 
-    function updatePrice() {
-      const text = getLanguageText();
-
-      if (tripType.value === "place") {
-        currentPrice.textContent = "500 ₸";
-        return;
-      }
-
-      const price = getDistrictPrice();
-
-      if (price === "unavailable") {
-        currentPrice.textContent =
-          languageSelect.value === "kz"
-            ? "Қолжетімсіз"
-            : "Недоступно";
-      } else if (price === "dispatcher") {
-        currentPrice.textContent = text.dispatcher;
-      } else {
-        currentPrice.textContent = price + " ₸";
-      }
-    }
-
-    function getSelectedTime() {
-      if (!timeInput.value) {
-        return new Date();
-      }
-
-      return new Date(timeInput.value);
-    }
-
-    function getPriceForPlaceTrip() {
-      const selectedTime = getSelectedTime();
-      const hour = selectedTime.getHours();
-
-      if (hour >= 0 && hour < 6) {
-        return 800;
-      }
-
-      return 500;
-    }
-
-    function sendOrder() {
-      const text = getLanguageText();
-      const isKazakh = languageSelect.value === "kz";
-
-      const name = nameInput.value.trim();
-
-      if (!name) {
-        alert(text.nameError);
-        return;
-      }
-
-      let from;
-      let to;
-      let price;
-
-      if (tripType.value === "place") {
-        from = fromInput.value.trim();
-        to = toInput.value.trim();
-
-        if (!from || !to) {
-          alert(text.routeError);
-          return;
-        }
-
-        price = getPriceForPlaceTrip();
-      } else {
-        from = districtFrom.value;
-        to = districtTo.value;
-        price = getDistrictPrice();
-
-        if (price === "unavailable") {
-          alert(text.unavailable);
-          return;
-        }
-      }
-
-      const selectedTime = timeInput.value
-        ? timeInput.value
-        : text.now;
-
-      const payment = paymentSelect.value === "Наличные" && isKazakh
-        ? "Қолма-қол ақша"
-        : paymentSelect.value;
-
-      let message = "";
-
-      if (isKazakh) {
-        message =
-          text.messageStart + "\n\n" +
-          text.passenger + ": " + name + "\n" +
-          text.fromMessage + ": " + from + "\n" +
-          text.toMessage + ": " + to + "\n" +
-          text.timeMessage + ": " + selectedTime + "\n" +
-          text.priceMessage + ": " + price + " ₸\n" +
-          text.paymentMessage + ": " + payment;
-      } else {
-        message =
-          text.messageStart + "\n\n" +
-          text.passenger + ": " + name + "\n" +
-          text.fromMessage + ": " + from + "\n" +
-          text.toMessage + ": " + to + "\n" +
-          text.timeMessage + ": " + selectedTime + "\n" +
-          text.priceMessage + ": " + price + " ₸\n" +
-          text.paymentMessage + ": " + payment;
-      }
-
-      const whatsappLink =
-        "https://wa.me/" +
-        whatsappNumber +
-        "?text=" +
-        encodeURIComponent(message);
-
-      window.location.href = whatsappLink;
-    }
-
-    languageSelect.addEventListener("change", translateInterface);
-    tripType.addEventListener("change", showTripType);
-    districtFrom.addEventListener("change", updatePrice);
-    districtTo.addEventListener("change", updatePrice);
-    orderButton.addEventListener("click", sendOrder);
-
-    translateInterface();
-  </script>
-</body>
-</html>
+translateInterface();
+</script>
