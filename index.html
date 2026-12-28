@@ -14,8 +14,86 @@
 const $=id=>document.getElementById(id),F={Береговое:2000,Башмачное:3000,Прииртышское:4000,Таможня:5000,Агрогородок:5000,Моисеевка:2500,Пятирыжск:5000},P=["Железинка",...Object.keys(F)];
 P.forEach(x=>{af.add(new Option(x,x));at.add(new Option(x,x))});
 const R={lang:"Язык",name:"Имя пассажира",type:"Тип поездки",from:"Откуда забрать",to:"Куда ехать",af:"Откуда",at:"Куда",time:"Время поездки",pay:"Способ оплаты",place:"По месту",area:"По району",day:"Поездка по месту: <b>500 ₸</b>",night:"С 00:00 до 06:00: <b>800 ₸</b>",auto:"По району: цена автоматически",cost:"Стоимость:",btn:"ЗАКАЗАТЬ ТАКСИ",np:"Введите имя",ap:"Адрес или ориентир",err:"Заполните имя и маршрут",now:"Сейчас",bad:"Поездка из Железинки в Железинку недоступна"},K={lang:"Тіл",name:"Жолаушының аты",type:"Жол түрі",from:"Қайдан алу керек",to:"Қайда барамыз",af:"Қайдан",at:"Қайда",time:"Жол жүру уақыты",pay:"Төлем түрі",place:"Мекенжай бойынша",area:"Аудан бойынша",day:"Мекенжай бойынша: <b>500 ₸</b>",night:"00:00-ден 06:00-ге дейін: <b>800 ₸</b>",auto:"Аудан бойынша: баға автоматты түрде",cost:"Бағасы:",btn:"ТАКСИГЕ ТАПСЫРЫС БЕРУ",np:"Атыңызды енгізіңіз",ap:"Мекенжай немесе бағдар",err:"Аты-жөніңіз бен бағытты толтырыңыз",now:"Қазір",bad:"Железинкадан Железинкаға сапар қолжетімсіз"};
-function translate(){let t=$("lang").value=="kz"?K:R;["langL","nameL","typeL","fromL","toL","afL","atL","timeL","payL","day","night","auto","costL","btn"].forEach((id,i)=>$(id).innerHTML=t[Object.keys(t)[i]]);$("type").options[0].text=t.place;$("type").options[1].text=t.area;$("name").placeholder=t.np;$("from").placeholder=$("to").placeholder=t.ap;$("pay").options[0].text=$("lang").value=="kz"?"Қолма-қол ақша":"Наличные";update()}
-function update(){let p=500;if($("type").value=="area"){let a=$("af").value,b=$("at").value;p=a==b?"Недоступно":a=="Железинка"&&F[b]?F[b]:b=="Железинка"&&F[a]?F[a]:"Уточняется диспетчером"}$("cost").textContent=typeof p=="number"?p+" ₸":$("lang").value=="kz"?(p=="Недоступно"?"Қолжетімсіз":"Диспетчерден нақтылаңыз"):(p=="Недоступно"?"Недоступно":p)}
-$("lang").onchange=translate;$("type").onchange=()=>{let x=$("type").value=="area";$("place").style.display=x?"none":"block";$("area").style.display=x?"block":"none";update()};$("af").onchange=$("at").onchange=update;
-$("btn").onclick=()=>{let k=$("lang").value=="kz",t=k?K:R,n=$("name").value.trim(),a,b,p;if($("type").value=="place"){a=$("from").value.trim();b=$("to").value.trim();let h=$("time").value?new Date($("time").value).getHours():new Date().getHours();p=h<6?800:500}else{a=$("af").value;b=$("at").value;p=a==b?"Недоступно":a=="Железинка"&&F[b]?F[b]:b=="Железинка"&&F[a]?F[a]:"уточняется диспетчером"}if(!n||!a||!b)return alert(t.err);if(p=="Недоступно")return alert(t.bad);let m=k?`Сәлеметсіз бе! «Такси Родное» тапсырысым:\nЖолаушы: ${n}\nҚайдан: ${a}\nҚайда: ${b}\nУақыты: ${$("time").value||t.now}\nБағасы: ${p}${typeof p=="number"?" ₸":""}\nТөлем: ${$("pay").value}`:`Здравствуйте! Заказ «Такси Родное»:\nПассажир: ${n}\nОткуда: ${a}\nКуда: ${b}\nВремя: ${$("time").value||t.now}\nСтоимость: ${p}${typeof p=="number"?" ₸":""}\nОплата: ${$("pay").value}`;location.href="https://wa.me/77084859352?text="+encodeURIComponent(m)};translate();
-</script></body></html>
+<script>
+function translate() {
+  const kz = $("lang").value === "kz";
+  const t = kz ? K : R;
+
+  $("langL").textContent = t.lang;
+  $("nameL").textContent = t.name;
+  $("typeL").textContent = t.type;
+  $("fromL").textContent = t.from;
+  $("toL").textContent = t.to;
+  $("afL").textContent = t.af;
+  $("atL").textContent = t.at;
+  $("timeL").textContent = t.time;
+  $("payL").textContent = t.pay;
+
+  $("day").innerHTML = t.day;
+  $("night").innerHTML = t.night;
+  $("auto").textContent = t.auto;
+  $("costL").textContent = t.cost;
+  $("btn").textContent = t.btn;
+
+  $("type").options[0].textContent = t.place;
+  $("type").options[1].textContent = t.area;
+
+  $("name").placeholder = t.np;
+  $("from").placeholder = t.ap;
+  $("to").placeholder = t.ap;
+
+  $("pay").options[0].textContent =
+    kz ? "Қолма-қол ақша" : "Наличные";
+
+  document.documentElement.lang = kz ? "kk" : "ru";
+
+  updatePrice();
+}
+
+function updatePrice() {
+  let price = 500;
+
+  if ($("type").value === "area") {
+    const from = $("af").value;
+    const to = $("at").value;
+
+    if (from === to) {
+      price = "Недоступно";
+    } else if (from === "Железинка" && F[to]) {
+      price = F[to];
+    } else if (to === "Железинка" && F[from]) {
+      price = F[from];
+    } else {
+      price = "Уточняется диспетчером";
+    }
+  }
+
+  if (price === "Недоступно") {
+    $("cost").textContent =
+      $("lang").value === "kz" ? "Қолжетімсіз" : "Недоступно";
+  } else if (price === "Уточняется диспетчером") {
+    $("cost").textContent =
+      $("lang").value === "kz"
+        ? "Диспетчерден нақтылаңыз"
+        : "Уточняется диспетчером";
+  } else {
+    $("cost").textContent = price + " ₸";
+  }
+}
+
+$("lang").addEventListener("change", translate);
+
+$("type").addEventListener("change", function () {
+  const districtMode = $("type").value === "area";
+
+  $("place").style.display = districtMode ? "none" : "block";
+  $("area").style.display = districtMode ? "block" : "none";
+
+  updatePrice();
+});
+
+$("af").addEventListener("change", updatePrice);
+$("at").addEventListener("change", updatePrice);
+
+translate();
+</script>
