@@ -3,25 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Железинка Такси</title>
+<title>Такси Родное</title>
 <style>
-body{margin:0;background:#f3f3f3;font-family:Arial;color:#222}
-.app{max-width:480px;margin:auto;min-height:100vh;padding:20px;background:#fff}
-h1{text-align:center;background:#ffc107;padding:18px;border-radius:15px}
-label{display:block;margin-top:12px;font-weight:bold}
-input,select,button{width:100%;min-height:52px;padding:14px;margin-top:6px;border:1px solid #bbb;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{display:block;background:#ffc107!important;color:#111!important;-webkit-text-fill-color:#111;font-weight:700!important;font-size:17px!important;border:0;visibility:visible;opacity:1}
-.info{margin-top:18px;padding:14px;background:#fff8d6;border-radius:10px}
-.small{text-align:center;color:#666}
+*{box-sizing:border-box}body{margin:0;background:#f3f3f3;font:16px Arial;color:#222}.app{max-width:480px;margin:auto;min-height:100vh;padding:20px;background:#fff}h1{text-align:center;background:#ffc107;padding:18px;border-radius:15px}label{display:block;margin-top:12px;font-weight:bold}input,select,button{width:100%;min-height:50px;margin-top:6px;padding:12px;border:1px solid #bbb;border-radius:9px;font-size:16px}button{background:#ffc107;color:#111;font-weight:bold;border:0;margin-top:18px}.info{margin-top:18px;padding:14px;background:#fff8d6;border-radius:10px;line-height:1.8}.small{text-align:center;color:#666}
 </style>
 </head>
 <body>
 <main class="app">
-<h1>🚕 Железинка Такси</h1>
+<h1>🚕 <span id="title">Такси Родное</span></h1>
 
 <label id="langL">Язык</label>
 <select id="lang" onchange="translate()">
-<option value="ru">Русский</option><option value="kz">Қазақша</option>
+<option value="ru">Русский</option>
+<option value="kz">Қазақша</option>
 </select>
 
 <label id="nameL">Имя пассажира</label>
@@ -29,7 +23,8 @@ button{display:block;background:#ffc107!important;color:#111!important;-webkit-t
 
 <label id="typeL">Тип поездки</label>
 <select id="type" onchange="changeType()">
-<option value="place">По месту</option><option value="area">По району</option>
+<option value="place">По месту</option>
+<option value="area">По району</option>
 </select>
 
 <div id="place">
@@ -40,75 +35,142 @@ button{display:block;background:#ffc107!important;color:#111!important;-webkit-t
 </div>
 
 <div id="area" style="display:none">
-<label id="areaFromL">Откуда</label><select id="areaFrom"></select>
-<label id="areaToL">Куда</label><select id="areaTo"></select>
+<label id="areaFromL">Откуда</label>
+<select id="areaFrom"></select>
+<label id="areaToL">Куда</label>
+<select id="areaTo"></select>
 </div>
 
 <label id="timeL">Время поездки</label>
 <input id="time" type="datetime-local">
 
 <label id="payL">Способ оплаты</label>
-<select id="pay"><option>Наличные</option><option>Kaspi</option><option>Halyk</option></select>
+<select id="pay">
+<option value="Наличные">Наличные</option>
+<option value="Kaspi">Kaspi</option>
+<option value="Halyk">Halyk</option>
+</select>
 
-<div class="info"><span id="priceL">Стоимость:</span> <b id="price">500 ₸</b></div>
+<div class="info">
+<div id="dayL">Поездка по месту: <b>500 ₸</b></div>
+<div id="nightL">С 00:00 до 06:00: <b>800 ₸</b></div>
+<div id="areaL">По району: цена по списку</div>
+<div><span id="priceL">Стоимость:</span> <b id="price">500 ₸</b></div>
+</div>
+
 <button id="order" type="button" onclick="sendOrder()">ЗАКАЗАТЬ ТАКСИ</button>
-<p class="small">WhatsApp: +7 708 485 93 52</p>
+<p class="small">WhatsApp: +7 708 495 93 52</p>
 </main>
 
 <script>
+const $=id=>document.getElementById(id);
 const fares={Береговое:2000,Башмачное:3000,Прииртышское:4000,Таможня:5000,Агрогородок:5000,Моисеевка:2500,Пятирыжск:5000};
 const places=["Железинка",...Object.keys(fares)];
-const $=id=>document.getElementById(id);
-places.forEach(x=>{areaFrom.add(new Option(x,x));areaTo.add(new Option(x,x))});
-areaFrom.onchange=areaTo.onchange=updatePrice;
+
+places.forEach(x=>{
+ $("areaFrom").add(new Option(x,x));
+ $("areaTo").add(new Option(x,x));
+});
+
+$("areaFrom").onchange=$("areaTo").onchange=updatePrice;
+
+const ru={
+lang:"Язык",name:"Имя пассажира",type:"Тип поездки",place:"По месту",area:"По району",
+from:"Откуда забрать",to:"Куда ехать",af:"Откуда",at:"Куда",time:"Время поездки",
+pay:"Способ оплаты",day:"Поездка по месту: <b>500 ₸</b>",
+night:"С 00:00 до 06:00: <b>800 ₸</b>",areaPrice:"По району: цена по списку",
+price:"Стоимость:",button:"ЗАКАЗАТЬ ТАКСИ",namePh:"Введите имя",
+addressPh:"Адрес или ориентир",error:"Заполните имя и маршрут",now:"Сейчас",
+cash:"Наличные"
+};
+
+const kz={
+lang:"Тіл",name:"Жолаушының аты",type:"Жол түрі",place:"Мекенжай бойынша",
+area:"Аудан бойынша",from:"Қай жерден алу керек",to:"Қайда барамыз",
+af:"Қайдан",at:"Қайда",time:"Жол жүру уақыты",pay:"Төлем түрі",
+day:"Мекенжай бойынша: <b>500 ₸</b>",night:"00:00-ден 06:00-ге дейін: <b>800 ₸</b>",
+areaPrice:"Аудан бойынша: баға тізім бойынша",price:"Бағасы:",
+button:"ТАКСИГЕ ТАПСЫРЫС БЕРУ",namePh:"Атыңызды енгізіңіз",
+addressPh:"Мекенжай немесе бағдар",error:"Аты-жөніңіз бен бағытты толтырыңыз",
+now:"Қазір",cash:"Қолма-қол ақша"
+};
+
+function translate(){
+ const t=$("lang").value==="kz"?kz:ru;
+ $("langL").textContent=t.lang;$("nameL").textContent=t.name;
+ $("typeL").textContent=t.type;$("fromL").textContent=t.from;
+ $("toL").textContent=t.to;$("areaFromL").textContent=t.af;
+ $("areaToL").textContent=t.at;$("timeL").textContent=t.time;
+ $("payL").textContent=t.pay;$("dayL").innerHTML=t.day;
+ $("nightL").innerHTML=t.night;$("areaL").textContent=t.areaPrice;
+ $("priceL").textContent=t.price;$("order").textContent=t.button;
+ $("name").placeholder=t.namePh;$("from").placeholder=t.addressPh;
+ $("to").placeholder=t.addressPh;$("pay").options[0].text=t.cash;
+ document.documentElement.lang=$("lang").value==="kz"?"kk":"ru";
+ updatePrice();
+}
 
 function changeType(){
-let a=type.value==="area";place.style.display=a?"none":"block";area.style.display=a?"block":"none";updatePrice();
+ const areaMode=$("type").value==="area";
+ $("place").style.display=areaMode?"none":"block";
+ $("area").style.display=areaMode?"block":"none";
+ updatePrice();
 }
+
 function updatePrice(){
-let p=500,a=areaFrom.value,b=areaTo.value;
-if(type.value==="area")p=fares[b]&&a==="Железинка"?fares[b]:fares[a]&&b==="Железинка"?fares[a]:"Уточняется";
-price.textContent=typeof p==="number"?p+" ₸":p+" диспетчером";
+ let p=500;
+ if($("type").value==="area"){
+  const a=$("areaFrom").value,b=$("areaTo").value;
+  p=a==="Железинка"&&fares[b]?fares[b]:
+    b==="Железинка"&&fares[a]?fares[a]:"Уточняется диспетчером";
+ }
+ $("price").textContent=typeof p==="number"?p+" ₸":p;
 }
+
 function sendOrder(){
-let kz=lang.value==="kz",n=name.value.trim(),a,b,p;
-if(type.value==="place"){
-a=from.value.trim();b=to.value.trim();
-let h=time.value?new Date(time.value).getHours():new Date().getHours();p=h>=22||h<6?800:500;
-}else{a=areaFrom.value;b=areaTo.value;p=fares[b]&&a==="Железинка"?fares[b]:fares[a]&&b==="Железинка"?fares[a]:"уточняется диспетчером"}
-if(!n||!a||!b){alert(kz?"Аты-жөніңіз бен бағытты толтырыңыз":"Заполните имя и маршрут");return}
-let m=kz?`Сәлеметсіз бе! «Железинка Такси» тапсырысым:
-Жолаушы: ${n}
-Қайдан: ${a}
-Қайда: ${b}
-Уақыты: ${time.value||"Қазір"}
-Бағасы: ${p} ${typeof p==="number"?"₸":""}
-Төлем: ${pay.value}`:`Здравствуйте! Заказ «Железинка Такси»:
-Пассажир: ${n}
-Откуда: ${a}
-Куда: ${b}
-Время: ${time.value||"Сейчас"}
-Стоимость: ${p} ${typeof p==="number"?"₸":""}
-Оплата: ${pay.value}`;
-location.href="https://wa.me/77084859352?text="+encodeURIComponent(m);
+ const kzLang=$("lang").value==="kz",t=kzLang?kz:ru;
+ const name=$("name").value.trim();
+ let from,to,price;
+
+ if($("type").value==="place"){
+  from=$("from").value.trim();to=$("to").value.trim();
+  const hour=$("time").value?new Date($("time").value).getHours():new Date().getHours();
+  price=hour>=0&&hour<6?800:500;
+ }else{
+  from=$("areaFrom").value;to=$("areaTo").value;
+  price=from==="Железинка"&&fares[to]?fares[to]:
+   to==="Железинка"&&fares[from]?fares[from]:"уточняется диспетчером";
+ }
+
+ if(!name||!from||!to){alert(t.error);return}
+
+ const time=$("time").value||t.now;
+ let message;
+
+ if(kzLang){
+  message=`Сәлеметсіз бе! «Такси Родное» көлігіне тапсырыс бергім келеді.
+
+Жолаушы: ${name}
+Қайдан: ${from}
+Қайда: ${to}
+Уақыты: ${time}
+Бағасы: ${price}${typeof price==="number"?" ₸":""}
+Төлем түрі: ${$("pay").value}`;
+ }else{
+  message=`Здравствуйте! Хочу заказать «Такси Родное».
+
+Пассажир: ${name}
+Откуда: ${from}
+Куда: ${to}
+Время: ${time}
+Стоимость: ${price}${typeof price==="number"?" ₸":""}
+Способ оплаты: ${$("pay").value}`;
+ }
+
+ location.href="https://wa.me/77084859352?text="+encodeURIComponent(message);
 }
-function translate(){
-let k=lang.value==="kz";
-langL.textContent=k?"Тіл":"Язык";nameL.textContent=k?"Жолаушының аты":"Имя пассажира";
-typeL.textContent=k?"Жол түрі":"Тип поездки";fromL.textContent=k?"Қайдан алу керек":"Откуда забрать";
-toL.textContent=k?"Қайда барамыз":"Куда ехать";areaFromL.textContent=k?"Қайдан":"Откуда";
-areaToL.textContent=k?"Қайда":"Куда";timeL.textContent=k?"Жол жүру уақыты":"Время поездки";
-payL.textContent=k?"Төлем түрі":"Способ оплаты";priceL.textContent=k?"Бағасы:":"Стоимость:";
-order.textContent=k?"ТАКСИГЕ ТАПСЫРЫС БЕРУ":"ЗАКАЗАТЬ ТАКСИ";
-name.placeholder=k?"Атыңызды енгізіңіз":"Введите имя";
-from.placeholder=to.placeholder=k?"Мекенжай немесе бағдар":"Адрес или ориентир";
-}
+
 translate();
 </script>
 </body>
 </html>
-
-
-
-
-
