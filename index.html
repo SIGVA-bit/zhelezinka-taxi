@@ -1,43 +1,113 @@
-<!doctype html><html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Такси Родное</title>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Железинка Такси</title>
 <style>
-body{margin:0;background:#f3f3f3;font-family:Arial;color:#222}.app{max-width:480px;margin:auto;min-height:100vh;padding:20px;background:#fff}h1{text-align:center;background:#ffc107;padding:18px;border-radius:15px}label{display:block;margin-top:12px;font-weight:bold}input,select,button{width:100%;padding:14px;margin-top:6px;border:1px solid #ccc;border-radius:9px;font-size:16px;box-sizing:border-box}button{margin-top:18px;background:#ffc107;border:0;font-weight:bold}.info{margin-top:18px;padding:14px;background:#fff8d6;border-radius:10px;line-height:1.7}.small{text-align:center;color:#666}
-</style></head><body><main class="app">
-<h1>🚕 Такси Родное</h1>
-<label id="ll">Язык</label><select id="lang" onchange="ui()"><option value="ru">Русский</option><option value="kz">Қазақша</option></select>
-<label id="nl">Имя пассажира</label><input id="name" placeholder="Введите имя">
-<label id="tl">Тип поездки</label><select id="type" onchange="mode()"><option value="place">По месту</option><option value="district">По району</option></select>
-<section id="place"><label id="fl">Откуда забрать</label><input id="from" placeholder="Адрес или ориентир"><label id="kl">Куда ехать</label><input id="to" placeholder="Адрес или ориентир"></section>
-<section id="area" style="display:none"><label id="af">Откуда</label><select id="df"></select><label id="at">Куда</label><select id="dt"></select></section>
-<label id="timeL">Время поездки</label><input id="time" type="datetime-local">
-<label id="payL">Способ оплаты</label><select id="pay"><option>Наличные</option><option>Kaspi</option><option>Halyk</option></select>
-<div class="info"><span id="costL">Стоимость:</span> <b id="cost">500 ₸</b></div>
-<button id="btn" onclick="order()">ЗАКАЗАТЬ ТАКСИ</button>
-<p class="small">WhatsApp: +7 708 485 93 52</p></main>
+body{margin:0;background:#f3f3f3;font-family:Arial;color:#222}
+.app{max-width:480px;margin:auto;min-height:100vh;padding:20px;background:#fff}
+h1{text-align:center;background:#ffc107;padding:18px;border-radius:15px}
+label{display:block;margin-top:12px;font-weight:bold}
+input,select,button{width:100%;min-height:52px;padding:14px;margin-top:6px;border:1px solid #bbb;border-radius:10px;font-size:16px;box-sizing:border-box}
+button{display:block;background:#ffc107!important;color:#111!important;-webkit-text-fill-color:#111;font-weight:700!important;font-size:17px!important;border:0;visibility:visible;opacity:1}
+.info{margin-top:18px;padding:14px;background:#fff8d6;border-radius:10px}
+.small{text-align:center;color:#666}
+</style>
+</head>
+<body>
+<main class="app">
+<h1>🚕 Железинка Такси</h1>
+
+<label id="langL">Язык</label>
+<select id="lang" onchange="translate()">
+<option value="ru">Русский</option><option value="kz">Қазақша</option>
+</select>
+
+<label id="nameL">Имя пассажира</label>
+<input id="name" placeholder="Введите имя">
+
+<label id="typeL">Тип поездки</label>
+<select id="type" onchange="changeType()">
+<option value="place">По месту</option><option value="area">По району</option>
+</select>
+
+<div id="place">
+<label id="fromL">Откуда забрать</label>
+<input id="from" placeholder="Адрес или ориентир">
+<label id="toL">Куда ехать</label>
+<input id="to" placeholder="Адрес или ориентир">
+</div>
+
+<div id="area" style="display:none">
+<label id="areaFromL">Откуда</label><select id="areaFrom"></select>
+<label id="areaToL">Куда</label><select id="areaTo"></select>
+</div>
+
+<label id="timeL">Время поездки</label>
+<input id="time" type="datetime-local">
+
+<label id="payL">Способ оплаты</label>
+<select id="pay"><option>Наличные</option><option>Kaspi</option><option>Halyk</option></select>
+
+<div class="info"><span id="priceL">Стоимость:</span> <b id="price">500 ₸</b></div>
+<button id="order" type="button" onclick="sendOrder()">ЗАКАЗАТЬ ТАКСИ</button>
+<p class="small">WhatsApp: +7 708 485 93 52</p>
+</main>
+
 <script>
 const fares={Береговое:2000,Башмачное:3000,Прииртышское:4000,Таможня:5000,Агрогородок:5000,Моисеевка:2500,Пятирыжск:5000};
-const places=["Железинка",...Object.keys(fares)],$=x=>document.getElementById(x);
-places.forEach(x=>{df.add(new Option(x,x));dt.add(new Option(x,x))});df.onchange=dt.onchange=price;
-const T={ru:{ll:"Язык",nl:"Имя пассажира",tl:"Тип поездки",p:"По месту",d:"По району",fl:"Откуда забрать",kl:"Куда ехать",af:"Откуда",at:"Куда",tm:"Время поездки",pl:"Способ оплаты",cl:"Стоимость:",bt:"ЗАКАЗАТЬ ТАКСИ",phn:"Введите имя",phf:"Адрес или ориентир",err:"Заполните имя и маршрут",now:"Сейчас"},kz:{ll:"Тіл",nl:"Жолаушының аты",tl:"Жол түрі",p:"Мекенжай бойынша",d:"Аудан бойынша",fl:"Қай жерден алу керек",kl:"Қайда барамыз",af:"Қайдан",at:"Қайда",tm:"Жол жүру уақыты",pl:"Төлем түрі",cl:"Бағасы:",bt:"ТАКСИГЕ ТАПСЫРЫС БЕРУ",phn:"Атыңызды енгізіңіз",phf:"Мекенжай немесе бағдар",err:"Аты-жөніңіз бен бағытты толтырыңыз",now:"Қазір"}};
-function ui(){let k=$("lang").value==="kz",t=k?T.kz:T.ru;for(let id of["ll","nl","tl","fl","kl","af","at","timeL","payL","costL","btn"])$(id).textContent=t[id];$("type").options[0].text=t.p;$("type").options[1].text=t.d;$("name").placeholder=t.phn;$("from").placeholder=$("to").placeholder=t.phf;document.documentElement.lang=k?"kk":"ru";$("pay").options[0].text=k?"Қолма-қол ақша":"Наличные";price()}
-function mode(){let d=$("type").value==="district";place.style.display=d?"none":"block";area.style.display=d?"block":"none";price()}
-function price(){let p=500;if($("type").value==="district"){let a=df.value,b=dt.value;p=a==="Железинка"&&fares[b]?fares[b]:b==="Железинка"&&fares[a]?fares[a]:"Уточняется"}$("cost").textContent=p==="Уточняется"?p+" диспетчером":p+" ₸"}
-function order(){let k=$("lang").value==="kz",t=k?T.kz:T.ru,n=$("name").value.trim(),a,b,p;if($("type").value==="place"){a=$("from").value.trim();b=$("to").value.trim();let h=$("time").value?new Date($("time").value).getHours():new Date().getHours();p=h>=22||h<6?800:500}else{a=df.value;b=dt.value;p=a==="Железинка"&&fares[b]?fares[b]:b==="Железинка"&&fares[a]?fares[a]:"уточняется диспетчером"}if(!n||!a||!b)return alert(t.err);let m=k?`Сәлеметсіз бе! «Железинка Такси» тапсырысым:
+const places=["Железинка",...Object.keys(fares)];
+const $=id=>document.getElementById(id);
+places.forEach(x=>{areaFrom.add(new Option(x,x));areaTo.add(new Option(x,x))});
+areaFrom.onchange=areaTo.onchange=updatePrice;
+
+function changeType(){
+let a=type.value==="area";place.style.display=a?"none":"block";area.style.display=a?"block":"none";updatePrice();
+}
+function updatePrice(){
+let p=500,a=areaFrom.value,b=areaTo.value;
+if(type.value==="area")p=fares[b]&&a==="Железинка"?fares[b]:fares[a]&&b==="Железинка"?fares[a]:"Уточняется";
+price.textContent=typeof p==="number"?p+" ₸":p+" диспетчером";
+}
+function sendOrder(){
+let kz=lang.value==="kz",n=name.value.trim(),a,b,p;
+if(type.value==="place"){
+a=from.value.trim();b=to.value.trim();
+let h=time.value?new Date(time.value).getHours():new Date().getHours();p=h>=22||h<6?800:500;
+}else{a=areaFrom.value;b=areaTo.value;p=fares[b]&&a==="Железинка"?fares[b]:fares[a]&&b==="Железинка"?fares[a]:"уточняется диспетчером"}
+if(!n||!a||!b){alert(kz?"Аты-жөніңіз бен бағытты толтырыңыз":"Заполните имя и маршрут");return}
+let m=kz?`Сәлеметсіз бе! «Железинка Такси» тапсырысым:
 Жолаушы: ${n}
 Қайдан: ${a}
 Қайда: ${b}
-Уақыты: ${$("time").value||t.now}
+Уақыты: ${time.value||"Қазір"}
 Бағасы: ${p} ${typeof p==="number"?"₸":""}
-Төлем: ${$("pay").value}`:`Здравствуйте! Заказ «Такси Родное»:
+Төлем: ${pay.value}`:`Здравствуйте! Заказ «Железинка Такси»:
 Пассажир: ${n}
 Откуда: ${a}
 Куда: ${b}
-Время: ${$("time").value||t.now}
+Время: ${time.value||"Сейчас"}
 Стоимость: ${p} ${typeof p==="number"?"₸":""}
-Оплата: ${$("pay").value}`;location.href="https://wa.me/77054059352?text="+encodeURIComponent(m)}
-ui()
-</script></body></html>
+Оплата: ${pay.value}`;
+location.href="https://wa.me/77084859352?text="+encodeURIComponent(m);
+}
+function translate(){
+let k=lang.value==="kz";
+langL.textContent=k?"Тіл":"Язык";nameL.textContent=k?"Жолаушының аты":"Имя пассажира";
+typeL.textContent=k?"Жол түрі":"Тип поездки";fromL.textContent=k?"Қайдан алу керек":"Откуда забрать";
+toL.textContent=k?"Қайда барамыз":"Куда ехать";areaFromL.textContent=k?"Қайдан":"Откуда";
+areaToL.textContent=k?"Қайда":"Куда";timeL.textContent=k?"Жол жүру уақыты":"Время поездки";
+payL.textContent=k?"Төлем түрі":"Способ оплаты";priceL.textContent=k?"Бағасы:":"Стоимость:";
+order.textContent=k?"ТАКСИГЕ ТАПСЫРЫС БЕРУ":"ЗАКАЗАТЬ ТАКСИ";
+name.placeholder=k?"Атыңызды енгізіңіз":"Введите имя";
+from.placeholder=to.placeholder=k?"Мекенжай немесе бағдар":"Адрес или ориентир";
+}
+translate();
+</script>
+</body>
+</html>
+
 
 
 
